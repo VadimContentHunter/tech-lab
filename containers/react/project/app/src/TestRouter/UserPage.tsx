@@ -1,12 +1,13 @@
 import { useParams } from 'react-router';
 
 function UserPage() {
-    const { id } = useParams();
+    const { userId, postId } = useParams();
 
     return (
         <div>
             <h1>User Profile</h1>
-            <p>User ID: {id}</p>
+            <p>User ID: {userId ?? '---'}</p>
+            <p>Post ID: {postId ?? '---'}</p>
         </div>
     );
 }
