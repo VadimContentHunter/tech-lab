@@ -18,10 +18,6 @@ function Navigation() {
             <Link to="/current" state={{ page: '12', from: 'home' }}>
                 Current Page
             </Link>
-            {' | '}
-            <Link to="/old/123">Old</Link>
-            {' | '}
-            <Link to="/new/456">New</Link>
         </nav>
     );
 }
