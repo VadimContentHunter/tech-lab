@@ -6,6 +6,9 @@ import About from './About';
 import UserPage from './UserPage';
 import UserSearchPage from './UserSearchPage';
 import CurrentPage from './CurrentPage';
+import DashboardLayout from './DashboardLayout';
+import Profile from './Profile';
+import Settings from './Settings';
 
 function RouterAppContainer() {
     return (
@@ -17,7 +20,13 @@ function RouterAppContainer() {
                 <Route path="/about" element={<About />} />
                 <Route path="/users/:userId/posts?/:postId?" element={<UserPage />} />
                 <Route path="/search" element={<UserSearchPage />} />
-                <Route path="/current" element={<CurrentPage />} />
+            </Routes>
+
+            <Routes>
+                <Route path="/dashboard" element={<DashboardLayout />}>
+                    <Route index element={<Profile />} />
+                    <Route path="settings" element={<Settings />} />
+                </Route>
             </Routes>
         </>
     );
