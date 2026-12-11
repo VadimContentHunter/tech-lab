@@ -10,6 +10,7 @@ export default (env, argv) => ({
   entry: {
     main: path.resolve(projectRoot, 'app/src/main.tsx'),
     routing: path.resolve(projectRoot, 'app/src/routing.tsx'),
+      optimization: path.resolve(projectRoot, 'app/src/OptimizationMain.tsx'),
   },
     output: {
         path: path.resolve(projectRoot, 'app/dist'),
@@ -42,6 +43,12 @@ export default (env, argv) => ({
       chunks: ['routing'],
       publicPath: '/',
     }),
+      new HtmlWebpackPlugin({
+        filename: 'optimization-main.html',
+        template: path.resolve(projectRoot, 'app/public/optimization-main.html'),
+        chunks: ['optimization'],
+        publicPath: '/',
+      }),
     new HtmlWebpackPlugin({
       filename: 'home.html',
       template: path.resolve(projectRoot, 'app/public/home.html'),
@@ -69,6 +76,7 @@ export default (env, argv) => ({
           { from: /^\/$/, to: '/home.html' },
           { from: /^\/base-react-lesson(?:\/.*)?\/?$/, to: '/index.html' },
           { from: /^\/routing-react-lesson(?:\/.*)?\/?$/, to: '/routing-react-lesson.html' },
+              { from: /^\/optimization-main(?:\/.*)?\/?$/, to: '/optimization-main.html' },
         ],
       },
       devMiddleware: {
