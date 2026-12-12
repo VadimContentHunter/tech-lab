@@ -1,12 +1,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import ParentTest from './ParentTest';
+import UseCallbackTest from './UseCallbackTest';
 
 function OptimizationPage() {
     return (
         <main>
             <h1>Optimization</h1>
             <ParentTest />
+            <hr />
+            <UseCallbackTest />
         </main>
     );
 }
