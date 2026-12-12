@@ -2,14 +2,19 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import ParentTest from './ParentTest';
 import UseCallbackTest from './UseCallbackTest';
+import ContextRenderTest from './ContextRenderTest';
 
 function OptimizationPage() {
     return (
         <main>
-            <h1>Optimization</h1>
+            {/* <h1>Optimization</h1>
             <ParentTest />
             <hr />
             <UseCallbackTest />
+            <hr /> */}
+            <h2>ContextRenderTest</h2>
+            <br />
+            <ContextRenderTest />
         </main>
     );
 }
